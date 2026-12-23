@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <rect width="600" height="600" fill="#f8f5ec"/>
+  <g fill="#fff" stroke="#ddd1ae" stroke-width="5">
+    <path d="M105 170h170l30 135-165 45z"/>
+    <path d="M330 145h170l-25 165-155-25z"/>
+    <path d="M160 355h180l-25 145H125z"/>
+    <path d="M360 340h155l-20 145H335z"/>
+  </g>
+  <text x="300" y="570" text-anchor="middle" font-family="Arial" font-size="46" font-weight="800" fill="#8b7041">QAND</text>
+</svg>

@@ -17,17 +17,26 @@ function getProductImage(name, categoryName) {
   for (const [letter, replacement] of Object.entries(slugMap)) exactSlug = exactSlug.replaceAll(letter, replacement);
   exactSlug = exactSlug.replace(/[‘’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const exactFile = `assets/products/${exactSlug}.jpg`;
+  const productText = normalizeCategoryName(name);
+  if (/^shakar\b|^qand\b/.test(productText)) {
+    if (/^qand\b/.test(productText)) return "assets/products/qand.svg";
+    if (/5 kg/.test(productText)) return "assets/products/shakar-5-kg.jpg";
+    return "assets/products/shakar-1-kg.jpg";
+  }
+  if (/^tuxum\b/.test(productText)) return "assets/egg.jpg";
+  if (/^sariyog\b|^yog\b/.test(productText)) return "assets/products/sariyog-200-g.jpg";
+  if (/^un\b/.test(productText)) return "assets/products/un-1-kg.svg";
+  if (/razrexitel|xamir yordamchisi|pishiriq kukuni/.test(productText)) return "assets/products/razrexitel-10-g.svg";
   if (normalizeCategoryName(categoryName) === "uy va gigiyena") {
-    const text = normalizeCategoryName(name);
-    if (/kir yuvish|idish yuvish|kir-yuvish/.test(text)) return "assets/laundry_detergent.jpg";
-    if (/shampun|soch konditsioneri|dezodorant|dus geli|krem|sovun/.test(text)) return "assets/shampoo.jpg";
-    if (/tish pastasi|tish cho.tkasi|ogiz chayish/.test(text)) return "assets/products/tish-pastasi.jpg";
-    if (/mebel|oyna|pol|vannaga|maishiy kimyo|uy tozalash|tozalovchi|hajmli sprey|xushbo|xidlatuvchi|xonani/.test(text)) return "assets/laundry_detergent.jpg";
-    if (/qogoz|salfetka|gigiyena|tualet/.test(text)) return "assets/products/gigiyena-toplami.jpg";
+    const householdText = normalizeCategoryName(name);
+    if (/kir yuvish|idish yuvish|kir-yuvish/.test(householdText)) return "assets/laundry_detergent.jpg";
+    if (/shampun|soch konditsioneri|dezodorant|dus geli|krem|sovun/.test(householdText)) return "assets/shampoo.jpg";
+    if (/tish pastasi|tish cho.tkasi|ogiz chayish/.test(householdText)) return "assets/products/tish-pastasi.jpg";
+    if (/mebel|oyna|pol|vannaga|maishiy kimyo|uy tozalash|tozalovchi|hajmli sprey|xushbo|xidlatuvchi|xonani/.test(householdText)) return "assets/laundry_detergent.jpg";
+    if (/qogoz|salfetka|gigiyena|tualet/.test(householdText)) return "assets/products/gigiyena-toplami.jpg";
     return "assets/laundry_detergent.jpg";
   }
   return exactFile;
-  const text = name.toLowerCase();
   const rules = [
     [/choy|tea/, "assets/tea.jpg"],
     [/qahva|coffee|espresso|americano|latte|cappuccino|kofe|kakao/, "assets/coffee.jpg"],
@@ -179,7 +188,7 @@ const categoryCorrections = [
   { name: "Konserva va muzlatilgan", names: ["Tuxum 10 dona","Tuxum 30 dona","Tuxum ferma","Tuxum ekologik","Konserva tuna","Konserva sardina","Konserva losos","Konserva kukuruz","Konserva loviya","Konserva guruch","Konserva sabzi","Konserva pomidor","Muzlatilgan pizza","Muzlatilgan ko‘kat","Muzlatilgan baliq","Muzlatilgan tovuq","Muzlatilgan mol","Muzlatilgan qo‘y","Muzlatilgan sabzavotlar","Muzlatilgan meva","Muzlatilgan kartoshka","Muzlatilgan dumpling","Muzlatilgan somsa","Muzlatilgan pirojki","Muzlatilgan olma","Muzlatilgan qulupnay","Muzlatilgan mango","Muzlatilgan ananas","Muzlatilgan taom","Muzlatilgan desert","Muzlatilgan non","Konserva baliq","Konserva go‘sht","Konserva yorma","Konserva meva","Konserva bolalar","Konserva premium","Konserva oilaviy","Konserva vegetarian","Konserva maxsus"] },
   { name: "Bolalar mahsulotlari", names: ["Bolalar sut 1","Bolalar sut 2","Bolalar pyuresi olma","Bolalar pyuresi banan","Bolalar pyuresi sabzi","Bolalar pyuresi no‘xat","Bolalar pyuresi guruch","Bolalar yoghurt","Bolalar kefir","Bolalar pechenye","Bolalar biskvit","Bolalar bo‘tqa bug‘doy","Bolalar bo‘tqa guruch","Bolalar bo‘tqa suli","Bolalar makaron","Bolalar suv","Bolalar sharbat","Bolalar sok olma","Bolalar sok apelsin","Bolalar tvorog","Bolalar kefir","Bolalar qatiq","Bolalar chips","Bolalar shirinlik","Bolalar non","Bolalar vitamin","Bolalar go‘shtli taom","Bolalar baliqli taom","Bolalar sabzavotli taom","Bolalar mevali to‘plam","Bolalar ovqat to‘plami","Bolalar suv to‘plami","Bolalar sovun","Bolalar krema","Bolalar namlakni","Bolalar premium","Bolalar tabiiy","Bolalar qadoqli","Bolalar oilaviy","Bolalar maxsus"] },
   { name: "Uy va gigiyena", names: ["Kir yuvish kukuni","Suyuq kir yuvish vositasi","Idish yuvish vositasi","Sovun xushbo‘y","Suyuq sovun","Shampun","Shampun bolalar","Soch konditsioneri","Tish pastasi","Tish cho‘tkasi","Og‘iz chayish","Dezodorant","Duş geli","Krem qo‘l uchun","Krem yuz uchun","Vannaga mo‘ljallangan","Xidlatuvchi vosita","Mebel tozalash","Oyna tozalash","Tualet qog‘ozi","Salfetka","Qog‘oz sochiq","Pol tozalash","Uy sovuni","Kir yuvish kapsulasi","Xonani hidi","Tozalovchi qog‘oz","Hajmli sprey","Changyutgich paket","Xushbo‘ylovchi vosita","Uy tozalash premium","Uy tozalash oilaviy","Uy tozalash ekologik","Uy tozalash xushbo‘y","Uy tozalash antiallergen","Uy tozalash kuchli","Uy tozalash shaffof","Uy tozalash maxsus","Maishiy kimyo","Gigiyena to‘plami"] },
-  { name: "Choy, qahva va quruq ovqat", names: ["Choy qora 100 g","Choy yashil 100 g","Choy o‘rikli","Choy limonli","Choy damlamali","Choy premium","Choy qadoq","Qahva espresso","Qahva turk","Qahva instant","Qahva 3 in 1","Kakao 100 g","Kofe cappuccino","Shakar 1 kg","Shakar 5 kg","Tuz 1 kg","Murch qora","Murch qizil","Zira","Kori","Zanjabil","Vanil","Sarimsoq kukuni","Pishiriq kukuni","Xamir yordamchisi","Qulupnay sirop","Banan sirop","Vanil sirop","Shakar sirop","Asal 500 g","Asal 1 kg","Marmelad","Konditer qadoq","Keks xamir","Tort bezagi","Pishiriq aralashmasi","Qahva qadoqli","Choy qadoqli","Quruq ovqat to‘plami","Qahva premium"] }
+  { name: "Choy, qahva va quruq ovqat", names: ["Choy qora 100 g","Choy yashil 100 g","Choy o‘rikli","Choy limonli","Choy damlamali","Choy premium","Choy qadoq","Qahva espresso","Qahva turk","Qahva instant","Qahva 3 in 1","Kakao 100 g","Kofe cappuccino","Shakar 1 kg","Shakar 5 kg","Qand","Tuxum 10 dona","Sariyog‘ 200 g","Un 1 kg","Razrexitel 10 g","Tuz 1 kg","Murch qora","Murch qizil","Zira","Kori","Zanjabil","Vanil","Sarimsoq kukuni","Pishiriq kukuni","Xamir yordamchisi","Qulupnay sirop","Banan sirop","Vanil sirop","Shakar sirop","Asal 500 g","Asal 1 kg","Marmelad","Konditer qadoq","Keks xamir","Tort bezagi","Pishiriq aralashmasi","Qahva qadoqli","Choy qadoqli","Quruq ovqat to‘plami","Qahva premium"] }
 ];
 
 categoryCorrections.forEach((correction, index) => {
