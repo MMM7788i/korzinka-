@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Korzinka - onlayn supermarket</title>
+  <meta name="description" content="Korzinka onlayn supermarketining klon versiysi">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-main">
+      <button class="brand" id="brandButton" aria-label="Bosh sahifa">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 38" role="img">
+            <path d="M7 12h34l-4 20H11L7 12Z" fill="none" stroke="#d71920" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M14 12c1-6 4-9 10-9s9 3 10 9" fill="none" stroke="#d71920" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="16" cy="35" r="3" fill="#d71920"/><circle cx="34" cy="35" r="3" fill="#d71920"/>
+          </svg>
+        </span>
+        <span class="brand-word">KORZINKA</span>
+      </button>
+      <button class="catalog-button" id="catalogButton">
+        <span class="catalog-icon"><i></i><i></i><i></i></span>
+        <span>Katalog</span>
+      </button>
+      <form class="search-box" id="searchForm">
+        <input id="searchInput" type="search" placeholder="Tovarlarni izlash" autocomplete="off">
+        <button type="submit" aria-label="Izlash">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+        </button>
+        <div class="search-results" id="searchResults"></div>
+      </form>
+      <button class="header-action" id="cityButton">
+        <svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>
+        <span><small>Shahar</small><strong id="cityName">Toshkent</strong></span>
+      </button>
+      <button class="header-action" id="accountButton">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c.7-4.2 3.3-6.3 8-6.3S19.3 16.8 20 21"></path></svg>
+        <span><small>Profil</small><strong id="accountLabel">Kirish</strong></span>
+      </button>
+      <button class="header-action cart-button" id="cartButton">
+        <span class="cart-count" id="cartCount">0</span>
+        <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2h9.8L20 7H7"></path><circle cx="9" cy="19" r="1.4"></circle><circle cx="17" cy="19" r="1.4"></circle></svg>
+        <span><small>Savat</small><strong id="cartTotal">0 so'm</strong></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="main-nav" aria-label="Asosiy menyu">
+    <div class="nav-inner">
+      <button data-nav="categorySection">Tovarlar</button>
+      <button data-nav="top">TOP-10</button>
+      <button data-nav="promotions">Maxsus takliflar</button>
+      <button data-nav="news">Yangiliklar</button>
+      <button data-nav="recipes">Retseptlar</button>
+      <button data-nav="stores">Do‘konlar</button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <button class="hero-arrow hero-prev" id="heroPrev" aria-label="Oldingi">&#8249;</button>
+      <div class="hero-track" id="heroTrack"></div>
+      <button class="hero-arrow hero-next" id="heroNext" aria-label="Keyingi">&#8250;</button>
+      <div class="hero-dots" id="heroDots"></div>
+    </section>
+
+    <section class="category-strip section" id="categorySection">
+      <h2>Korzinkadan nima xarid qilamiz?</h2>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+    <section class="section" id="promotions">
+      <div class="section-heading">
+        <h2>Bu hafta super narxlari</h2>
+        <button class="all-button" data-view-all="promotions">Barcha tovarlar <span>›</span></button>
+      </div>
+      <div class="product-row" id="promoProducts"></div>
+    </section>
+
+    <section class="section" id="top">
+      <div class="section-heading">
+        <h2>TOP-10 takliflar</h2>
+        <button class="all-button" data-view-all="top">Barcha tovarlar <span>›</span></button>
+      </div>
+      <div class="product-row" id="topProducts"></div>
+    </section>
+
+    <section class="section stores-section" id="stores">
+      <div class="section-heading">
+        <h2>Korzinka do‘konlari</h2>
+        <button class="all-button" id="storeCityFilter">Toshkent <span>›</span></button>
+      </div>
+      <div class="store-grid" id="storeGrid"></div>
+    </section>
+
+    <section class="app-banner">
+      <div class="app-copy">
+        <span class="mini-label">KORZINKA GO</span>
+        <h2>O‘zingizga qulay va tez xarid qiling</h2>
+        <p>Ilovani yuklab oling va birinchi buyurtmangizdan foyda oling</p>
+        <button class="download-button" id="downloadAppButton">Ilovani yuklash</button>
+      </div>
+      <div class="phone-art"><div class="phone-screen"></div></div>
+    </section>
+
+    <section class="section" id="news">
+      <div class="section-heading"><h2>Yangiliklar</h2><button class="all-button" data-view-all="news">Barcha yangiliklar <span>›</span></button></div>
+      <div class="news-grid" id="newsGrid"></div>
+    </section>
+
+    <section class="section recipes-section" id="recipes">
+      <div class="section-heading">
+        <div>
+          <h2>Retseptdan savatchaga</h2>
+          <p>Retseptni tanlang va porsiyani belgilang. Savatga mahsulotlar katalogdagi butun birlik/qadoq bilan qo‘shiladi.</p>
+        </div>
+      </div>
+      <div class="recipe-grid" id="recipeGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">KORZINKA</div>
+        <p>O‘zbekistondagi ilk supermarketlar tarmog‘i</p>
+      </div>
+      <div><h3>Mijozlarga yordam</h3><a href="#">Yetkazib berish</a><a href="#">Qaytarish va almashtirish</a><a href="#">To‘lov usullari</a></div>
+      <div><h3>Korzinka</h3><a href="#">Biz haqimizda</a><a href="#">Do‘konlar</a><a href="#">Hamkorlik</a></div>
+      <div><h3>Aloqa</h3><a href="tel:+998781501111">+998 78 150 11 11</a><a href="mailto:info@korzinka.uz">info@korzinka.uz</a></div>
+    </div>
+  </footer>
+
+  <aside class="catalog-drawer" id="catalogDrawer" aria-hidden="true">
+    <div class="drawer-head"><h2>Katalog</h2><button class="close-button" id="closeCatalog" aria-label="Yopish">&times;</button></div>
+    <div class="catalog-list" id="catalogList"></div>
+  </aside>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-head"><h2>Savat</h2><button class="close-button" id="closeCart" aria-label="Yopish">&times;</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <section class="cart-insights" id="cartInsights" aria-labelledby="cartInsightsTitle">
+        <h3 id="cartInsightsTitle">Kaloriya va byudjet</h3>
+        <div class="cart-nutrition" id="cartNutritionTotals"></div>
+        <label class="budget-input">
+          Byudjet limiti (so‘m)
+          <input id="budgetLimit" type="number" min="0" step="1000" placeholder="Limit kiriting">
+        </label>
+        <p id="budgetStatus" class="budget-status" aria-live="polite"></p>
+        <div id="budgetSuggestions" class="budget-suggestions"></div>
+      </section>
+      <div class="cart-total-line"><span>Jami</span><strong id="drawerTotal">0 so'm</strong></div>
+      <button class="clear-cart-button" id="clearCartButton" type="button">Savatni tozalash</button>
+      <button class="checkout-button" id="checkoutButton">Buyurtma berish</button>
+    </div>
+  </aside>
+  <aside class="account-drawer" id="accountDrawer" aria-hidden="true">
+    <div class="drawer-head"><h2>Profil</h2><button class="close-button" id="closeAccount" aria-label="Yopish">&times;</button></div>
+    <div class="account-content">
+      <div class="account-avatar" id="accountAvatar">U</div>
+      <strong id="accountEmail">Foydalanuvchi</strong>
+      <span id="accountRole">Tizimga kirmagansiz</span>
+      <button class="checkout-button" id="openAccountPanelButton" type="button">Profilni ochish</button>
+      <button class="clear-cart-button" id="userLogoutButton" type="button">Chiqish</button>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <div class="modal" id="authModal" aria-hidden="true">
+    <div class="modal-card small-modal auth-modal-card">
+      <h2>Korzinkaga xush kelibsiz</h2>
+      <p>Davom etish uchun hisobingizni tanlang.</p>
+      <div class="auth-role-tabs">
+        <button class="active" type="button" data-auth-role="user">Foydalanuvchi</button>
+        <button type="button" data-auth-role="admin">Admin</button>
+      </div>
+      <form id="authForm" class="auth-form">
+        <input type="text" id="authName" placeholder="Ism familiya" required>
+        <input type="email" id="authEmail" placeholder="Admin email" hidden>
+        <input type="password" id="authPassword" minlength="6" placeholder="Admin parol" hidden>
+        <button class="checkout-button" type="submit" id="authSubmitButton">Davom etish</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="cityModal" aria-hidden="true">
+    <div class="modal-card small-modal">
+      <button class="modal-close" data-close-modal>&times;</button>
+      <h2>Shaharni tanlang</h2>
+      <div class="city-list" id="cityList"></div>
+    </div>
+  </div>
+  <div class="modal" id="adminLoginModal" aria-hidden="true">
+    <div class="modal-card small-modal">
+      <button class="modal-close" data-close-modal>&times;</button>
+      <h2>Admin kirish</h2>
+      <p>Supabase administrator hisobiga kiring.</p>
+      <form id="adminLoginForm">
+        <input type="email" id="adminEmail" value="karzinkaadmin2@gmail.com" required>
+        <input type="password" id="adminPassword" placeholder="Parol" required>
+        <button class="checkout-button" type="submit">Kirish</button>
+      </form>
+    </div>
+  </div>
+  <div class="modal" id="adminPanelModal" aria-hidden="true">
+    <div class="modal-card admin-panel-card">
+      <button class="modal-close" data-close-modal>&times;</button>
+      <div class="admin-panel-head">
+        <div><small>Admin panel</small><h2>Buyurtmalar va mahsulotlar</h2></div>
+        <button class="admin-secondary" id="adminLogoutButton" type="button">Chiqish</button>
+      </div>
+      <div class="admin-tabs">
+        <button class="active" data-admin-tab="orders" type="button">Buyurtmalar</button>
+        <button data-admin-tab="products" type="button">Mahsulotlar</button>
+      </div>
+      <div class="admin-tab-panel" id="adminOrdersPanel"></div>
+      <div class="admin-tab-panel" id="adminProductsPanel" hidden>
+        <form id="adminProductForm" class="admin-product-form">
+          <input type="hidden" id="productId">
+          <label>Mahsulot nomi<input id="productName" required></label>
+          <label>Kategoriya<input id="productCategory" required></label>
+          <label>Narx<input id="productPrice" type="number" min="0" required></label>
+          <label>Rasm URL<textarea id="productImage" rows="2" placeholder="https://..."></textarea></label>
+          <button class="checkout-button" type="submit">Saqlash</button>
+        </form>
+        <div id="adminProductList" class="admin-product-list"></div>
+      </div>
+    </div>
+  </div>
+  <div class="modal" id="checkoutModal" aria-hidden="true">
+    <div class="modal-card checkout-modal">
+      <button class="modal-close" data-close-modal>&times;</button>
+      <h2>Yetkazib berish ma'lumotlari</h2>
+      <form id="checkoutForm">
+        <label>Telefon raqami<input type="tel" required placeholder="+998"></label>
+        <label>Manzil<input type="text" required placeholder="Ko‘cha, uy"></label>
+        <label>Izoh<textarea placeholder="Buyurtma uchun izoh"></textarea></label>
+        <button class="checkout-button" type="submit">Tasdiqlash</button>
+      </form>
+    </div>
+  </div>
+  <div class="modal" id="orderSuccessModal" aria-hidden="true">
+    <div class="modal-card small-modal order-success-card">
+      <button class="modal-close" data-close-modal>&times;</button>
+      <div class="success-icon">✓</div>
+      <h2>Buyurtma qabul qilindi!</h2>
+      <p>Operator tez orada siz bilan bog‘lanadi.</p>
+      <div class="success-actions">
+        <button class="checkout-button" id="continueShoppingButton" type="button">Xaridni davom ettirish</button>
+        <button class="clear-cart-button" id="exitCheckoutButton" type="button">Chiqish</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal" id="productModal" aria-hidden="true">
+    <div class="modal-card product-modal-card">
+      <button class="modal-close" data-close-modal>&times;</button>
+      <div id="productModalContent"></div>
+    </div>
+  </div>
+  <div class="modal" id="appModal" aria-hidden="true">
+    <div class="modal-card small-modal app-modal-card">
+      <button class="modal-close" data-close-modal>&times;</button>
+      <span class="mini-label">KORZINKA GO</span>
+      <h2>Ilovani yuklab oling</h2>
+      <p>Android yoki iOS qurilmangiz uchun ilovani tanlang.</p>
+      <div class="app-store-buttons">
+        <a class="store-button" href="https://play.google.com/store/search?q=Korzinka&c=apps" target="_blank" rel="noopener">Google Play</a>
+        <a class="store-button" href="https://apps.apple.com/us/search?term=Korzinka" target="_blank" rel="noopener">App Store</a>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
