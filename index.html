@@ -91,9 +91,18 @@
     <section class="section stores-section" id="stores">
       <div class="section-heading">
         <h2>Korzinka do‘konlari</h2>
-        <button class="all-button" id="storeCityFilter">Toshkent <span>›</span></button>
+        <a class="all-button map-open-link" href="https://www.google.com/maps/search/korzinka+qayerda+joylashgan/@41.3000193,69.1858962,11z" target="_blank" rel="noopener">Katta xaritada ochish <span>›</span></a>
       </div>
-      <div class="store-grid" id="storeGrid"></div>
+      <div class="store-map-wrap">
+        <iframe
+          class="store-map"
+          title="Korzinka do‘konlari xaritasi"
+          src="https://maps.google.com/maps?q=Korzinka&t=&z=11&ie=UTF8&iwloc=&output=embed&ll=41.3000193,69.1858962"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen>
+        </iframe>
+      </div>
     </section>
 
     <section class="app-banner">

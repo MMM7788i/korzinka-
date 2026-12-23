@@ -1039,15 +1039,7 @@ const storeLocations = {
 };
 
 function renderStores() {
-  const locations = storeLocations[selectedCity] || storeLocations["Toshkent"];
-  document.getElementById("storeCityFilter").innerHTML = `${selectedCity} <span>›</span>`;
-  document.getElementById("storeGrid").innerHTML = locations.map((address, index) => `
-    <article class="store-card">
-      <h3>Korzinka ${selectedCity} ${index + 1}</h3>
-      <p>${address}</p>
-      <p>Har kuni 08:00–23:00</p>
-      <span class="store-status">Ochiq</span>
-    </article>`).join("");
+  // Store locations are displayed by the embedded Google Map.
 }
 
 function setupSearch() {
@@ -1186,7 +1178,6 @@ document.getElementById("continueShoppingButton").addEventListener("click", () =
 });
 document.getElementById("exitCheckoutButton").addEventListener("click", exitCheckout);
 document.getElementById("cityButton").addEventListener("click", () => openModal("cityModal"));
-document.getElementById("storeCityFilter").addEventListener("click", () => openModal("cityModal"));
 document.getElementById("downloadAppButton").addEventListener("click", () => openModal("appModal"));
 document.getElementById("accountButton").addEventListener("click", openAccount);
 document.getElementById("checkoutButton").addEventListener("click", () => {
